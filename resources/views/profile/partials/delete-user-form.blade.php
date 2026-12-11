@@ -7,6 +7,12 @@
         <p class="mt-1 text-sm text-gray-600">
             {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
         </p>
+
+        @if ($errors->userDeletion->has('userDeletion'))
+            <p class="mt-2 text-sm text-red-600">
+                {{ $errors->userDeletion->first('userDeletion') }}
+            </p>
+        @endif
     </header>
 
     <x-danger-button

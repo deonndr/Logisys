@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable(['username', 'name', 'email', 'password', 'role_id', 'status'])]
 #[Hidden(['password', 'remember_token'])]
@@ -61,6 +62,19 @@ class User extends Authenticatable
     public function auditLogs(): HasMany
     {
         return $this->hasMany(AuditLog::class, 'user_id', 'user_id');
+    }
+
+    public function clearRememberToken(): void
+    {
+        $this->forceFill(['remember_token' => null])->save();
+    }
+
+    public function revokeSessions(?string $exceptSessionId = null): void
+    {
+        DB::table(config('session.table', 'sessions'))
+            ->where('user_id', $this->getKey())
+            ->when($exceptSessionId !== null, fn ($query) => $query->where('id', '!=', $exceptSessionId))
+            ->delete();
     }
 
     /**

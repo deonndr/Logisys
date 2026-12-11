@@ -20,9 +20,14 @@ class PasswordController extends Controller
             'password' => ['required', Password::defaults(), 'confirmed'],
         ]);
 
-        $request->user()->update([
+        $user = $request->user();
+
+        $user->update([
             'password' => Hash::make($validated['password']),
         ]);
+
+        $user->clearRememberToken();
+        $user->revokeSessions($request->session()->getId());
 
         return back()->with('status', 'password-updated');
     }

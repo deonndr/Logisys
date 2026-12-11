@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -48,12 +49,22 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
-        Auth::logout();
+        $user->clearRememberToken();
 
-        $user->delete();
+        try {
+            $user->delete();
+        } catch (QueryException) {
+            return Redirect::back()->withErrors([
+                'userDeletion' => 'This account has related records and cannot be deleted.',
+            ], 'userDeletion');
+        }
+
+        Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        $user->revokeSessions();
 
         return Redirect::to('/');
     }
