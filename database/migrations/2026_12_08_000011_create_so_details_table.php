@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedInteger('so_id');
             $table->unsignedInteger('product_id');
             $table->integer('qty_ordered');
-            $table->integer('qty_picked');
+            $table->integer('qty_picked')->default(0);
             $table->timestamps();
             $table->foreign('so_id')->references('so_id')->on('sales_orders');
             $table->foreign('product_id')->references('product_id')->on('products');
