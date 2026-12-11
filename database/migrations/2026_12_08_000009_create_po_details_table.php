@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('po_details', function (Blueprint $table) {
-            $table->id('po_detail_id');
-            $table->unsignedBigInteger('po_id');
-            $table->unsignedBigInteger('product_id');
+            $table->increments('po_detail_id');
+            $table->unsignedInteger('po_id');
+            $table->unsignedInteger('product_id');
             $table->integer('qty_ordered');
             $table->integer('qty_received');
             $table->timestamps();

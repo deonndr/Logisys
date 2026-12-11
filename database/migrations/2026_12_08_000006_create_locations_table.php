@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('locations', function (Blueprint $table) {
-            $table->id('location_id');
+            $table->increments('location_id');
             $table->string('bin_code');
             $table->string('zone');
             $table->integer('max_capacity');

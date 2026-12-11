@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('sales_orders', function (Blueprint $table) {
-            $table->id('so_id');
+            $table->increments('so_id');
             $table->string('so_number');
-            $table->unsignedBigInteger('customer_id');
-            $table->unsignedBigInteger('created_by');
+            $table->unsignedInteger('customer_id');
+            $table->unsignedInteger('created_by');
             $table->date('order_date');
             $table->string('status');
             $table->timestamps();

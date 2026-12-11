@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('audit_logs', function (Blueprint $table) {
-            $table->id('log_id');
-            $table->unsignedBigInteger('user_id');
+            $table->increments('log_id');
+            $table->unsignedInteger('user_id');
             $table->string('action');
             $table->string('module');
             $table->timestamp('timestamp');
