@@ -17,16 +17,47 @@ class AuthenticationTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_login_screen_uses_the_logisys_design(): void
+    {
+        $response = $this->get('/login');
+
+        $response->assertOk()
+            ->assertSee('Login')
+            ->assertSee('Log in Ke Akun Anda')
+            ->assertSee('Email')
+            ->assertSee('Kata Sandi')
+            ->assertSee('Ingat saya')
+            ->assertSee('Masuk')
+            ->assertSee('images/auth/logisys-logo.png', false)
+            ->assertSee('images/auth/login-hero.png', false)
+            ->assertSee('name="login"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('name="remember"', false);
+    }
+
+    public function test_users_can_authenticate_using_username(): void
     {
         $user = User::factory()->create();
 
         $response = $this->post('/login', [
-            'email' => $user->email,
+            'login' => $user->username,
             'password' => 'password',
         ]);
 
-        $this->assertAuthenticated();
+        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_users_can_authenticate_using_email(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->post('/login', [
+            'login' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticatedAs($user);
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
@@ -35,8 +66,20 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create();
 
         $this->post('/login', [
-            'email' => $user->email,
+            'login' => $user->username,
             'password' => 'wrong-password',
+        ]);
+
+        $this->assertGuest();
+    }
+
+    public function test_inactive_users_can_not_authenticate(): void
+    {
+        $user = User::factory()->create(['status' => 'inactive']);
+
+        $this->post('/login', [
+            'login' => $user->username,
+            'password' => 'password',
         ]);
 
         $this->assertGuest();
