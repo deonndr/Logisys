@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -30,6 +31,36 @@ class User extends Authenticatable
         $roleName = $this->role?->role_name;
 
         return $roleName !== null && in_array($roleName, $roles, true);
+    }
+
+    public function purchaseOrders(): HasMany
+    {
+        return $this->hasMany(PurchaseOrder::class, 'created_by', 'user_id');
+    }
+
+    public function salesOrders(): HasMany
+    {
+        return $this->hasMany(SalesOrder::class, 'created_by', 'user_id');
+    }
+
+    public function requestedStockAdjustments(): HasMany
+    {
+        return $this->hasMany(StockAdjustment::class, 'requested_by', 'user_id');
+    }
+
+    public function approvedStockAdjustments(): HasMany
+    {
+        return $this->hasMany(StockAdjustment::class, 'approved_by', 'user_id');
+    }
+
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class, 'user_id', 'user_id');
+    }
+
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(AuditLog::class, 'user_id', 'user_id');
     }
 
     /**
