@@ -8,4 +8,10 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    'demo' => [
+        'username' => env('DEMO_STAFF_USERNAME', 'staff.inbound'),
+        'email' => env('DEMO_STAFF_EMAIL', 'staff.inbound@logisys.local'),
+        'password' => env('DEMO_STAFF_PASSWORD'),
+    ],
+
 ];
