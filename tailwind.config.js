@@ -11,8 +11,20 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                logisys: {
+                    primary: '#FF472E',
+                    'primary-hover': '#E63D26',
+                    'primary-soft': '#FFE9DF',
+                    ink: '#2C3A4F',
+                    muted: '#70829A',
+                    border: '#E7E9EB',
+                    canvas: '#F7F8FA',
+                },
+            },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                dashboard: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
             },
         },
     },
