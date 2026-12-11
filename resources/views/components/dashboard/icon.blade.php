@@ -1,5 +1,23 @@
 @props(['name'])
 
+@php
+    $role = auth()->user()?->role?->role_name;
+    $folder = $role ? data_get(config('dashboard.icon_directories'), $role) : null;
+    $relative = $folder ? "images/icons/page/{$folder}/{$name}.svg" : "images/icons/page/admin/{$name}.svg";
+    if (! file_exists(public_path($relative))) {
+        $relative = "images/icons/page/admin/{$name}.svg";
+    }
+    $hasAsset = file_exists(public_path($relative));
+@endphp
+
+@if ($hasAsset)
+    <img
+        src="{{ asset($relative) }}"
+        alt=""
+        draggable="false"
+        {{ $attributes->except(['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin'])->merge(['class' => 'h-6 w-6', 'aria-hidden' => 'true']) }}
+    >
+@else
 <svg
     {{ $attributes->merge([
         'class' => 'h-6 w-6',
@@ -70,3 +88,4 @@
             @break
     @endswitch
 </svg>
+@endif

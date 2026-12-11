@@ -20,10 +20,10 @@
     <div class="flex items-center justify-between px-6 pt-8">
         <a href="{{ route('dashboard') }}" @click="sidebarOpen = false" class="inline-flex items-center">
             <img
-                src="{{ asset('images/auth/logisys-logo.png') }}"
+                src="{{ asset('images/brand/logisys-logo.svg') }}"
                 alt="Logisys"
-                width="394"
-                height="104"
+                width="143"
+                height="40"
                 draggable="false"
                 class="h-12 w-auto select-none object-contain"
             >
