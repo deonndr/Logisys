@@ -15,7 +15,7 @@ return new class extends Migration
             $table->increments('adjustment_id');
             $table->unsignedInteger('inventory_id');
             $table->unsignedInteger('requested_by');
-            $table->unsignedInteger('approved_by');
+            $table->unsignedInteger('approved_by')->nullable();
             $table->integer('qty_diff');
             $table->string('reason');
             $table->enum('status', ['Pending', 'Approved', 'Rejected']);

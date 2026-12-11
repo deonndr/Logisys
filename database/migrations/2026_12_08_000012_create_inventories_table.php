@@ -15,8 +15,8 @@ return new class extends Migration
             $table->increments('inventory_id');
             $table->unsignedInteger('product_id');
             $table->unsignedInteger('location_id');
-            $table->string('lot_number');
-            $table->date('expiry_date');
+            $table->string('lot_number')->nullable();
+            $table->date('expiry_date')->nullable();
             $table->integer('qty');
             $table->enum('status', ['Good', 'Quarantine']);
             $table->timestamps();
