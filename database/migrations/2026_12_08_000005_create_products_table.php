@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->increments('product_id');
-            $table->string('sku');
+            $table->string('sku')->unique();
             $table->unsignedInteger('category_id');
             $table->string('product_name');
             $table->string('uom');

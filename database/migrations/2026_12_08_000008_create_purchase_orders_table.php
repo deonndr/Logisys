@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('purchase_orders', function (Blueprint $table) {
             $table->increments('po_id');
-            $table->string('po_number');
+            $table->string('po_number')->unique();
             $table->unsignedInteger('supplier_id');
             $table->unsignedInteger('created_by');
             $table->date('order_date');

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('sales_orders', function (Blueprint $table) {
             $table->increments('so_id');
-            $table->string('so_number');
+            $table->string('so_number')->unique();
             $table->unsignedInteger('customer_id');
             $table->unsignedInteger('created_by');
             $table->date('order_date');

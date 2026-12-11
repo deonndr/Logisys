@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('locations', function (Blueprint $table) {
             $table->increments('location_id');
-            $table->string('bin_code');
+            $table->string('bin_code')->unique();
             $table->string('zone');
             $table->integer('max_capacity');
             $table->timestamps();
