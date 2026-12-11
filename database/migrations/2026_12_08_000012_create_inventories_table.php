@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('lot_number');
             $table->date('expiry_date');
             $table->integer('qty');
-            $table->string('status');
+            $table->enum('status', ['Good', 'Quarantine']);
             $table->timestamps();
             $table->foreign('product_id')->references('product_id')->on('products');
             $table->foreign('location_id')->references('location_id')->on('locations');

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->unsignedInteger('customer_id');
             $table->unsignedInteger('created_by');
             $table->date('order_date');
-            $table->string('status');
+            $table->enum('status', ['Pending', 'Picked', 'Shipped']);
             $table->timestamps();
             $table->foreign('customer_id')->references('customer_id')->on('customers');
             $table->foreign('created_by')->references('user_id')->on('users');

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->unsignedInteger('approved_by');
             $table->integer('qty_diff');
             $table->string('reason');
-            $table->string('status');
+            $table->enum('status', ['Pending', 'Approved', 'Rejected']);
             $table->timestamps();
             $table->foreign('inventory_id')->references('inventory_id')->on('inventories');
             $table->foreign('requested_by')->references('user_id')->on('users');
