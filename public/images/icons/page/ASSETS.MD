@@ -32,4 +32,4 @@ Commit: terpisah dari kode tugas dan lebih dulu, Conventional Commits, tanpa Co-
 | `PackIcon/Vector.svg` | icon | calendar | `page/admin/calendar.svg` | dipakai |
 | `PackIcon/XMLID 223.svg` | icon | search | `page/admin/search.svg` | dipakai |
 | `PackIcon/clarity_notification-line.svg` | icon | bell-topbar | `page/admin/bell-topbar.svg` | dipakai |
-| `PackIcon/Frame 1.svg` | logo | logisys-mark | `images/brand/logisys-mark.svg` | dipakai |
+| `PackIcon/Frame 1.svg` | logo | logisys-logo | `images/brand/logisys-logo.svg` | dipakai |
