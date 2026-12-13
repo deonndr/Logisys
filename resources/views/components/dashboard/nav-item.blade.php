@@ -9,10 +9,10 @@
 
 @php
     $isActive = $activePattern !== null && request()->routeIs($activePattern);
-    $baseClasses = 'group flex h-12 w-full items-center gap-4 rounded-xl px-4 text-left text-[16px] font-medium transition';
+    $baseClasses = 'group flex h-[42px] w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] font-medium transition';
     $iconClasses = $isActive
-        ? 'h-6 w-6 shrink-0 text-logisys-ink'
-        : 'h-6 w-6 shrink-0 text-logisys-muted';
+        ? 'h-5 w-5 shrink-0 text-logisys-ink'
+        : 'h-5 w-5 shrink-0 text-logisys-muted';
     $stateClasses = $isActive
         ? 'bg-logisys-primary-soft text-logisys-ink'
         : 'text-[#324054] hover:bg-[#FFF5F0] hover:text-logisys-ink';

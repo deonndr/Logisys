@@ -23,7 +23,7 @@ return [
                     'icon' => 'clock',
                 ],
                 [
-                    'label' => 'Inspeksi QC & Karantina',
+                    'label' => 'Inspeksi QC & Karantin',
                     'icon' => 'shield-lock',
                 ],
                 [

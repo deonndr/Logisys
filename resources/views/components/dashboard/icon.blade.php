@@ -15,12 +15,11 @@
         src="{{ asset($relative) }}"
         alt=""
         draggable="false"
-        {{ $attributes->except(['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin'])->merge(['class' => 'h-6 w-6', 'aria-hidden' => 'true']) }}
+        {{ $attributes->except(['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin'])->merge(['aria-hidden' => 'true']) }}
     >
 @else
 <svg
     {{ $attributes->merge([
-        'class' => 'h-6 w-6',
         'fill' => 'none',
         'stroke' => 'currentColor',
         'stroke-width' => '1.8',

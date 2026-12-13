@@ -4,6 +4,9 @@
     $footerItems = $navigation['footer'] ?? [];
     $name = $user?->name ?? 'Pengguna';
     $email = $user?->email ?? '';
+    $avatarUrl = $user?->profile_photo_path
+        ? \Illuminate\Support\Facades\Storage::url($user->profile_photo_path)
+        : null;
     $initials = collect(explode(' ', trim($name)))
         ->filter()
         ->take(2)
@@ -14,10 +17,10 @@
 <aside
     id="dashboard-sidebar"
     x-bind:class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-    class="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] -translate-x-full flex-col border-r border-logisys-border bg-white transition-transform duration-300 ease-out lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r border-logisys-border bg-white transition-transform duration-300 ease-out lg:translate-x-0"
     aria-label="Navigasi utama"
 >
-    <div class="flex items-center justify-between px-6 pt-8">
+    <div class="flex items-center justify-between px-5 pt-10">
         <a href="{{ route('dashboard') }}" @click="sidebarOpen = false" class="inline-flex items-center">
             <img
                 src="{{ asset('images/brand/logisys-logo.svg') }}"
@@ -25,7 +28,7 @@
                 width="143"
                 height="40"
                 draggable="false"
-                class="h-12 w-auto select-none object-contain"
+                class="h-10 w-auto select-none object-contain"
             >
         </a>
 
@@ -39,8 +42,8 @@
         </button>
     </div>
 
-    <nav class="mt-10 flex-1 overflow-y-auto px-6 pb-6">
-        <ul class="space-y-2">
+    <nav class="mt-5 flex-1 overflow-y-auto px-5 pb-6">
+        <ul class="space-y-3.5">
             @foreach ($items as $item)
                 <li>
                     <x-dashboard.nav-item
@@ -55,8 +58,8 @@
         </ul>
     </nav>
 
-    <div class="shrink-0 px-6 pb-7">
-        <ul class="space-y-2">
+    <div class="shrink-0 px-5 pb-7">
+        <ul class="space-y-3.5">
             @foreach ($footerItems as $item)
                 <li>
                     <x-dashboard.nav-item
@@ -76,9 +79,18 @@
             @click="sidebarOpen = false"
             class="mt-8 flex items-center gap-3 rounded-xl p-2 transition hover:bg-logisys-primary-soft/50 focus:outline-none focus:ring-2 focus:ring-logisys-primary"
         >
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-logisys-primary-soft text-sm font-semibold text-logisys-primary">
-                {{ $initials }}
-            </span>
+            @if ($avatarUrl)
+                <img
+                    src="{{ $avatarUrl }}"
+                    alt="{{ $name }}"
+                    draggable="false"
+                    class="h-11 w-11 shrink-0 rounded-xl object-cover"
+                >
+            @else
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-logisys-primary-soft text-sm font-semibold text-logisys-primary">
+                    {{ $initials }}
+                </span>
+            @endif
 
             <span class="min-w-0">
                 <span class="block truncate text-[15px] font-semibold leading-tight text-logisys-ink">{{ $name }}</span>

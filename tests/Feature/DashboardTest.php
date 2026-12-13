@@ -63,7 +63,7 @@ class DashboardTest extends TestCase
             ->assertOk()
             ->assertSee('Ringkasan Inbound')
             ->assertSee('Daftar Purchase Order')
-            ->assertSee('Inspeksi QC & Karantina')
+            ->assertSee('Inspeksi QC & Karantin')
             ->assertSee('Putaway & Simpan Rak')
             ->assertSee('Riwayat Mutasi Masuk')
             ->assertSee('Pesan')
