@@ -14,7 +14,7 @@ class DashboardTest extends TestCase
     public function test_dashboard_renders_the_view_for_the_users_role(): void
     {
         $roles = [
-            'Admin' => 'Dashboard Admin',
+            'Admin' => 'Ringkasan Admin',
             'Staff Inbound' => 'Ringkasan Inbound',
             'Staff Inventory Control' => 'Dashboard Staff Inventory Control',
             'Staff Outbound' => 'Dashboard Staff Outbound',

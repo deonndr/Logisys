@@ -85,5 +85,7 @@ class DatabaseSeeder extends Seeder
                 'status' => 'active',
             ],
         );
+
+        $this->call(DemoTransactionSeeder::class);
     }
 }

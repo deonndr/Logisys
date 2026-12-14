@@ -10,6 +10,47 @@ return [
     ],
 
     'roles' => [
+        'Admin' => [
+            'items' => [
+                [
+                    'label' => 'Ringkasan Admin',
+                    'icon' => 'cube',
+                    'route' => 'dashboard',
+                    'active' => 'dashboard',
+                ],
+                [
+                    'label' => 'Manajemen User',
+                    'icon' => 'clock',
+                    'route' => 'admin.users.index',
+                    'active' => 'admin.users.*',
+                ],
+                [
+                    'label' => 'Master Barang & Rak',
+                    'icon' => 'shield-lock',
+                    'route' => 'admin.master.index',
+                    'active' => 'admin.master.*',
+                ],
+                [
+                    'label' => 'Supplier & Customer',
+                    'icon' => 'sync',
+                    'route' => 'admin.partners.index',
+                    'active' => 'admin.partners.*',
+                ],
+                [
+                    'label' => 'Purchase Order ( PO )',
+                    'icon' => 'pencil',
+                    'route' => 'admin.purchase-orders.index',
+                    'active' => 'admin.purchase-orders.*',
+                ],
+                [
+                    'label' => 'Sales Order ( SO )',
+                    'icon' => 'pencil',
+                    'route' => 'admin.sales-orders.index',
+                    'active' => 'admin.sales-orders.*',
+                ],
+            ],
+            'footer' => [],
+        ],
         'Staff Inbound' => [
             'items' => [
                 [

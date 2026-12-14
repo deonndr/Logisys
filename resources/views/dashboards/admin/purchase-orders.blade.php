@@ -1,0 +1,128 @@
+@php
+    $statusStyles = [
+        'Pending' => 'bg-[#E69D3A]',
+        'Received' => 'bg-[#00BF20]',
+    ];
+@endphp
+
+<x-dashboard-layout :navigation="$navigation">
+    <div class="mx-auto w-full max-w-[1440px]">
+        <x-dashboard.flash />
+
+        <x-dashboard.hero flare="admin" title="Purchase Order ( PO )">
+            Entry Manual Atau Import Batch Pesanan Pembelian<br>
+            Ke Supplier ( Status Awal : Pending )
+        </x-dashboard.hero>
+
+        <section class="mt-4 rounded-xl bg-white p-6 shadow-[0_8px_24px_rgba(44,58,79,0.05)]">
+            <h2 class="text-[20px] font-bold tracking-tight text-[#202224]">Buat Purchase Order Baru</h2>
+
+            @if ($errors->createPurchaseOrder->any())
+                <div class="mt-3 rounded-lg border border-[#C12B2A]/30 bg-[#FBECEC] px-3 py-2 text-[12px] text-[#C12B2A]">{{ $errors->createPurchaseOrder->first() }}</div>
+            @endif
+
+            <form id="purchaseOrderCreate" method="POST" action="{{ route('admin.purchase-orders.store') }}">
+                @csrf
+
+                <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-4">
+                    <div>
+                        <label class="mb-1.5 block text-[12px] font-semibold text-[#5B6472]">Supplier</label>
+                        <select name="supplier_id" required class="h-[54px] w-full rounded-xl border border-[#E7E9EB] bg-white px-4 text-[14px] text-[#374151] shadow-[0_2px_8px_rgba(44,58,79,0.06)] focus:border-[#0030BF] focus:outline-none focus:ring-1 focus:ring-[#0030BF]">
+                            @foreach ($suppliers as $supplier)
+                                <option value="{{ $supplier->supplier_id }}" @selected((string) old('supplier_id') === (string) $supplier->supplier_id)>{{ $supplier->supplier_name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1.5 block text-[12px] font-semibold text-[#5B6472]">Tgl Order</label>
+                        <input type="date" name="order_date" value="{{ old('order_date', now()->toDateString()) }}" required class="h-[54px] w-full rounded-xl border border-[#E7E9EB] bg-white px-4 text-[14px] text-[#374151] shadow-[0_2px_8px_rgba(44,58,79,0.06)] focus:border-[#0030BF] focus:outline-none focus:ring-1 focus:ring-[#0030BF]">
+                    </div>
+
+                    <div>
+                        <label class="mb-1.5 block text-[12px] font-semibold text-[#5B6472]">Barang</label>
+                        <select name="product_id" required class="h-[54px] w-full rounded-xl border border-[#E7E9EB] bg-white px-4 text-[14px] text-[#374151] shadow-[0_2px_8px_rgba(44,58,79,0.06)] focus:border-[#0030BF] focus:outline-none focus:ring-1 focus:ring-[#0030BF]">
+                            @foreach ($products as $product)
+                                <option value="{{ $product->product_id }}" @selected((string) old('product_id') === (string) $product->product_id)>{{ $product->sku }} - {{ $product->product_name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1.5 block text-[12px] font-semibold text-[#5B6472]">Qty</label>
+                        <input type="number" name="qty" value="{{ old('qty', 1) }}" min="1" required class="h-[54px] w-full rounded-xl border border-[#E7E9EB] bg-[#F9FAFB] px-4 text-[14px] text-[#374151] shadow-[0_2px_8px_rgba(44,58,79,0.06)] focus:border-[#0030BF] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0030BF]">
+                    </div>
+                </div>
+            </form>
+
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <form method="POST" action="{{ route('admin.purchase-orders.import') }}" enctype="multipart/form-data">
+                    @csrf
+                    <label class="flex h-[54px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#C12B2A] px-6 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#A82422] focus-within:ring-2 focus-within:ring-[#C12B2A] focus-within:ring-offset-2">
+                        <input type="file" name="file" accept=".csv,.txt" required class="sr-only" onchange="this.form.submit()">
+                        Import PO (CSV/Excel)
+                    </label>
+                </form>
+
+                <button
+                    type="submit"
+                    form="purchaseOrderCreate"
+                    class="inline-flex h-[54px] w-full items-center justify-center rounded-xl bg-[#0030BF] px-6 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#00289E] focus:outline-none focus:ring-2 focus:ring-[#0030BF] focus:ring-offset-2"
+                >
+                    Simpan PO ( Pending )
+                </button>
+            </div>
+
+            @if ($errors->importPurchaseOrders->any())
+                <div class="mt-3 rounded-lg border border-[#C12B2A]/30 bg-[#FBECEC] px-3 py-2 text-[12px] text-[#C12B2A]">{{ $errors->importPurchaseOrders->first() }}</div>
+            @endif
+
+            <p class="mt-3 text-[12px] text-[#70829A]">Format CSV import: <code>supplier, order_date, product_sku, qty, po_number</code> (kolom <code>po_number</code> opsional).</p>
+        </section>
+
+        <section class="mt-4 rounded-xl bg-white p-5 shadow-[0_8px_24px_rgba(44,58,79,0.05)]">
+            <h2 class="text-[20px] font-bold tracking-tight text-[#202224]">Daftar Seluruh Purchase Order</h2>
+
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full min-w-[900px] border-separate border-spacing-0 text-left text-[13px]">
+                    <thead>
+                        <tr class="bg-[#B8801F] text-white">
+                            <th scope="col" class="rounded-l-lg px-4 py-3 font-semibold">No. PO</th>
+                            <th scope="col" class="px-4 py-3 font-semibold">Supplier</th>
+                            <th scope="col" class="px-4 py-3 font-semibold">Tanggal Order</th>
+                            <th scope="col" class="px-4 py-3 font-semibold">Total Item</th>
+                            <th scope="col" class="px-4 py-3 font-semibold">Status</th>
+                            <th scope="col" class="rounded-r-lg px-4 py-3 font-semibold">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($orders as $order)
+                            @php($cellBorder = $loop->last ? '' : 'border-b border-[#E7E9EB]')
+                            <tr class="text-[#374151]">
+                                <td class="whitespace-nowrap px-4 py-[15px] font-medium {{ $cellBorder }}">{{ $order->po_number }}</td>
+                                <td class="whitespace-nowrap px-4 py-[15px] {{ $cellBorder }}">{{ $order->supplier?->supplier_name }}</td>
+                                <td class="whitespace-nowrap px-4 py-[15px] {{ $cellBorder }}">{{ $order->order_date->format('d M Y') }}</td>
+                                <td class="whitespace-nowrap px-4 py-[15px] {{ $cellBorder }}">{{ (int) $order->total_items }} Pcs</td>
+                                <td class="whitespace-nowrap px-4 py-[15px] {{ $cellBorder }}">
+                                    <span class="inline-flex rounded-[4px] px-2.5 py-1 text-[10px] font-semibold leading-none text-white shadow-sm {{ $statusStyles[$order->status] ?? 'bg-[#2C3A4F]' }}">{{ $order->status }}</span>
+                                </td>
+                                <td class="whitespace-nowrap px-4 py-[15px] {{ $cellBorder }}">
+                                    <button type="button" title="Segera hadir" class="inline-flex rounded-lg border border-[#E7E9EB] bg-[#F5F5F5] px-5 py-2 text-[11px] font-semibold text-[#374151] shadow-sm transition hover:bg-[#ECECEC]">Detail</button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="px-4 py-6 text-center text-[13px] text-[#5B6472]">Belum ada data purchase order.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
+                <p class="text-[13px] text-[#5B6472]">Menampilkan <span class="font-semibold text-[#202224]">{{ $orders->count() }}</span> dari {{ $orders->total() }} data</p>
+                {{ $orders->links() }}
+            </div>
+        </section>
+    </div>
+</x-dashboard-layout>
