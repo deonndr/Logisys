@@ -1,9 +1,9 @@
 <x-auth-login-layout>
-    <main class="relative my-auto w-full min-w-0 max-w-[1451px] overflow-hidden bg-white xl:h-[min(816px,100dvh)]">
-        <img src="{{ asset('images/auth/login-hero.png') }}" alt="" width="1328" height="1470" draggable="false" class="pointer-events-none absolute bottom-0 right-0 hidden h-[min(735px,90.07dvh)] w-auto select-none object-contain xl:block">
+    <main id="login-artboard" class="relative my-auto w-full min-w-0 overflow-hidden bg-white xl:h-[816px] xl:w-[1451px]">
+        <img src="{{ asset('images/auth/login-hero.png') }}" alt="" width="1328" height="1470" draggable="false" class="pointer-events-none absolute bottom-0 right-0 hidden h-[735px] w-auto select-none object-contain xl:block">
 
-        <div class="relative z-10 mx-auto w-full max-w-[512px] px-6 pb-16 pt-16 xl:absolute xl:left-[100px] xl:top-[clamp(16px,calc(100dvh_-_536px),143.5px)] xl:w-[512px] xl:p-0">
-            <img src="{{ asset('images/brand/logisys-logo.svg') }}" alt="Logisys" width="143" height="40" draggable="false" class="block h-[52px] w-auto select-none object-contain xl:ml-[5.5px]">
+        <div class="relative z-10 mx-auto w-full max-w-[512px] px-6 pb-16 pt-16 xl:absolute xl:left-[100px] xl:top-[143.5px] xl:w-[512px] xl:p-0">
+            <img src="{{ asset('images/auth/logisys-logo.png') }}" alt="Logisys" width="394" height="104" draggable="false" class="block h-[52px] w-[197px] select-none object-contain xl:ml-[5.5px]">
 
             <h1 class="mt-[54px] text-[40px] font-semibold leading-none tracking-[-0.01em] text-[#313131] xl:mt-[59.5px] xl:ml-[1px]">Login</h1>
             <p class="mt-[22px] text-[18px] leading-[1.2] tracking-[-0.004em] text-[#656565]">Log in Ke Akun Anda</p>
@@ -17,8 +17,8 @@
 
                 <div>
                     <div class="relative">
-                        <input id="login" name="login" type="text" value="{{ old('login') }}" placeholder="Email Atau Username" required autocomplete="username" class="peer block h-[56px] w-full rounded-lg border bg-white px-4 text-[18px] leading-[54px] text-[#1C1B1F] outline-none placeholder:text-transparent focus:placeholder:text-[#1C1B1F] focus:border-[#C22C29] focus:ring-0 @error('login') border-[#C22C29] @else border-[#79747E] @enderror">
-                        <label for="login" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 scale-100 bg-white px-1 text-[15px] leading-none text-[#656565] transition-[top,transform,color] duration-200 ease-[cubic-bezier(0.04,0,0,1)] peer-focus:top-0 peer-focus:scale-[0.8667] peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:scale-[0.8667]">Email Atau Username</label>
+                        <input id="login" name="login" type="text" value="{{ old('login') }}" placeholder="Email" required autocomplete="username" class="peer block h-[56px] w-full rounded-lg border bg-white px-4 text-[18px] leading-[54px] text-[#1C1B1F] outline-none placeholder:text-transparent focus:placeholder:text-[#1C1B1F] focus:border-[#C22C29] focus:ring-0 @error('login') border-[#C22C29] @else border-[#79747E] @enderror">
+                        <label for="login" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 scale-100 bg-white px-1 text-[15px] leading-none text-[#656565] transition-[top,transform,color] duration-200 ease-[cubic-bezier(0.04,0,0,1)] peer-focus:top-0 peer-focus:scale-[0.8667] peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:scale-[0.8667]">Email</label>
                     </div>
 
                     @error('login')

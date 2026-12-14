@@ -28,7 +28,7 @@ class AuthenticationTest extends TestCase
             ->assertSee('Kata Sandi')
             ->assertSee('Ingat saya')
             ->assertSee('Masuk')
-            ->assertSee('images/brand/logisys-logo.svg', false)
+            ->assertSee('images/auth/logisys-logo.png', false)
             ->assertSee('images/auth/login-hero.png', false)
             ->assertSee('name="login"', false)
             ->assertSee('name="password"', false)
