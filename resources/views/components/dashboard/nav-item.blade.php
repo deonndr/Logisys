@@ -9,7 +9,7 @@
 
 @php
     $isActive = $activePattern !== null && request()->routeIs($activePattern);
-    $baseClasses = 'group flex h-[42px] w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] font-medium transition';
+    $baseClasses = 'group flex h-[42px] w-full items-center gap-4 rounded-xl px-3 text-left text-[17px] font-medium transition [@media(max-height:820px)]:h-[36px] [@media(max-height:820px)]:gap-3 [@media(max-height:820px)]:text-[16px]';
     $iconClasses = $isActive
         ? 'h-5 w-5 shrink-0 text-logisys-ink'
         : 'h-5 w-5 shrink-0 text-logisys-muted';

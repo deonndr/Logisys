@@ -20,7 +20,7 @@
     class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r border-logisys-border bg-white transition-transform duration-300 ease-out lg:translate-x-0"
     aria-label="Navigasi utama"
 >
-    <div class="flex items-center justify-between px-5 pt-10">
+    <div class="flex items-center justify-between px-5 pt-10 [@media(max-height:820px)]:pt-5">
         <a href="{{ route('dashboard') }}" @click="sidebarOpen = false" class="inline-flex items-center">
             <img
                 src="{{ asset('images/brand/logisys-logo.svg') }}"
@@ -42,8 +42,8 @@
         </button>
     </div>
 
-    <nav class="mt-5 flex-1 overflow-y-auto px-5 pb-6">
-        <ul class="space-y-3.5">
+    <nav class="mt-5 flex-1 overflow-y-auto px-5 pb-6 [@media(max-height:820px)]:mt-3 [@media(max-height:820px)]:pb-2">
+        <ul class="space-y-3.5 [@media(max-height:820px)]:space-y-2">
             @foreach ($items as $item)
                 <li>
                     <x-dashboard.nav-item
@@ -58,8 +58,8 @@
         </ul>
     </nav>
 
-    <div class="shrink-0 px-5 pb-7">
-        <ul class="space-y-3.5">
+    <div class="shrink-0 px-5 pb-7 [@media(max-height:820px)]:pb-4">
+        <ul class="space-y-3.5 [@media(max-height:820px)]:space-y-2">
             @foreach ($footerItems as $item)
                 <li>
                     <x-dashboard.nav-item
@@ -77,7 +77,7 @@
         <a
             href="{{ route('profile.edit') }}"
             @click="sidebarOpen = false"
-            class="mt-8 flex items-center gap-3 rounded-xl p-2 transition hover:bg-logisys-primary-soft/50 focus:outline-none focus:ring-2 focus:ring-logisys-primary"
+            class="mt-8 flex items-center gap-3 rounded-xl p-2 transition hover:bg-logisys-primary-soft/50 focus:outline-none focus:ring-2 focus:ring-logisys-primary [@media(max-height:820px)]:mt-3"
         >
             @if ($avatarUrl)
                 <img
