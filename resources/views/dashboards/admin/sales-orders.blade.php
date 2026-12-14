@@ -59,9 +59,9 @@
             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <form method="POST" action="{{ route('admin.sales-orders.import') }}" enctype="multipart/form-data">
                     @csrf
-                    <label class="flex h-[54px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#C12B2A] px-6 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#A82422] focus-within:ring-2 focus-within:ring-[#C12B2A] focus-within:ring-offset-2">
+                    <label class="flex h-[54px] w-full cursor-pointer items-center justify-center rounded-xl bg-[radial-gradient(130%_140%_at_18%_0%,#CF4644_0%,#C12B2A_45%,#A62625_100%)] px-6 text-[15px] font-semibold text-white shadow-sm transition hover:brightness-95 focus-within:ring-2 focus-within:ring-[#C12B2A] focus-within:ring-offset-2">
                         <input type="file" name="file" accept=".csv,.txt" required class="sr-only" onchange="this.form.submit()">
-                        Import SO (CSV/Excel)
+                        Import PO (CSV/Excel)
                     </label>
                 </form>
 
