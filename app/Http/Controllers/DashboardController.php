@@ -22,11 +22,36 @@ class DashboardController extends Controller
 
         abort_if($view === null, 403);
 
-        $navigation = data_get(config('dashboard.roles'), $role, [
+        return view($view, ['navigation' => $this->navigationFor($request)]);
+    }
+
+    public function purchaseOrder(Request $request): View
+    {
+        return view('dashboards.inbound.purchase-order', ['navigation' => $this->navigationFor($request)]);
+    }
+
+    public function qcKarantina(Request $request): View
+    {
+        return view('dashboards.inbound.qc-karantina', ['navigation' => $this->navigationFor($request)]);
+    }
+
+    public function putaway(Request $request): View
+    {
+        return view('dashboards.inbound.putaway', ['navigation' => $this->navigationFor($request)]);
+    }
+
+    public function riwayatMutasi(Request $request): View
+    {
+        return view('dashboards.inbound.riwayat-mutasi', ['navigation' => $this->navigationFor($request)]);
+    }
+
+    private function navigationFor(Request $request): array
+    {
+        $role = $request->user()?->role?->role_name;
+
+        return data_get(config('dashboard.roles'), $role, [
             'items' => [],
             'footer' => [],
         ]);
-
-        return view($view, ['navigation' => $navigation]);
     }
 }

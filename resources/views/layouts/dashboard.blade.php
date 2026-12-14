@@ -49,7 +49,55 @@
                     </a>
                 </header>
 
-                <main class="min-h-[calc(100vh-4rem)] p-4 sm:p-6 lg:min-h-screen lg:p-10">
+                @php
+                    $topbarUser = auth()->user();
+                    $topbarName = $topbarUser?->name ?? 'Pengguna';
+                    $topbarRole = $topbarUser?->role?->role_name ?? '';
+                    $topbarAvatar = $topbarUser?->profile_photo_path
+                        ? \Illuminate\Support\Facades\Storage::url($topbarUser->profile_photo_path)
+                        : null;
+                    $topbarInitials = collect(explode(' ', trim($topbarName)))
+                        ->filter()
+                        ->take(2)
+                        ->map(fn ($part) => \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($part, 0, 1)))
+                        ->implode('');
+                @endphp
+
+                <div class="flex items-center justify-end gap-5 px-10 pt-8 lg:hidden">
+                    <button
+                        type="button"
+                        class="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF6EC] transition hover:bg-[#FDECD9] focus:outline-none focus:ring-2 focus:ring-[#FFA412]"
+                        aria-label="Notifikasi"
+                    >
+                        <x-dashboard.icon name="bell-topbar" class="h-6 w-6" />
+                        <span class="absolute right-3 top-3 h-2 w-2 rounded-full bg-logisys-primary ring-2 ring-[#FFF6EC]"></span>
+                    </button>
+
+                    <a
+                        href="{{ route('profile.edit') }}"
+                        class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-logisys-primary"
+                    >
+                        @if ($topbarAvatar)
+                            <img
+                                src="{{ $topbarAvatar }}"
+                                alt="{{ $topbarName }}"
+                                draggable="false"
+                                class="h-11 w-11 shrink-0 rounded-xl object-cover"
+                            >
+                        @else
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-logisys-primary-soft text-sm font-semibold text-logisys-primary">
+                                {{ $topbarInitials }}
+                            </span>
+                        @endif
+
+                        <span class="leading-tight">
+                            <span class="block text-[15px] font-semibold text-logisys-ink">{{ $topbarName }}</span>
+                            <span class="mt-1 block text-[12px] text-logisys-muted">{{ $topbarRole }}</span>
+                        </span>
+                    </a>
+                </div>
+
+                <main class="min-h-[calc(100vh-4rem)] p-4 sm:p-6 lg:min-h-screen lg:px-10 lg:pb-10 lg:pt-6">
                     {{ $slot }}
                 </main>
             </div>

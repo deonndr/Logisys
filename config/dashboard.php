@@ -21,18 +21,26 @@ return [
                 [
                     'label' => 'Daftar Purchase Order',
                     'icon' => 'clock',
+                    'route' => 'inbound.purchase-order',
+                    'active' => 'inbound.purchase-order',
                 ],
                 [
                     'label' => 'Inspeksi QC & Karantin',
                     'icon' => 'shield-lock',
+                    'route' => 'inbound.qc-karantina',
+                    'active' => 'inbound.qc-karantina',
                 ],
                 [
                     'label' => 'Putaway & Simpan Rak',
                     'icon' => 'sync',
+                    'route' => 'inbound.putaway',
+                    'active' => 'inbound.putaway',
                 ],
                 [
                     'label' => 'Riwayat Mutasi Masuk',
                     'icon' => 'pencil',
+                    'route' => 'inbound.riwayat-mutasi',
+                    'active' => 'inbound.riwayat-mutasi',
                 ],
             ],
             'footer' => [
