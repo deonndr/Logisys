@@ -15,8 +15,8 @@ class DemoTransactionSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->environment('local')) {
-            $this->command?->warn('DemoTransactionSeeder only runs in the local environment.');
+        if (! app()->environment('local') && ! config('logisys.demo_seed')) {
+            $this->command?->warn('DemoTransactionSeeder skipped: disabled outside local environment.');
 
             return;
         }

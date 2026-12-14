@@ -1,5 +1,9 @@
 <x-auth-login-layout>
     <main id="login-artboard" class="relative my-auto w-full min-w-0 overflow-hidden bg-white xl:h-[816px] xl:w-[1451px]">
+        @if (config('logisys.show_credentials') && filled(config('logisys.admin.password')))
+            <div id="demo-credentials" class="hidden" data-username="{{ config('logisys.admin.username') }}" data-password="{{ config('logisys.admin.password') }}"></div>
+        @endif
+
         <img src="{{ asset('images/auth/login-hero.png') }}" alt="" width="1328" height="1470" draggable="false" class="pointer-events-none absolute bottom-0 right-0 hidden h-[735px] w-auto select-none object-contain xl:block">
 
         <div class="relative z-10 mx-auto w-full max-w-[512px] px-6 pb-16 pt-16 xl:absolute xl:left-[100px] xl:top-[143.5px] xl:w-[512px] xl:p-0">

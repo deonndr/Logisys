@@ -14,4 +14,8 @@ return [
         'password' => env('DEMO_STAFF_PASSWORD'),
     ],
 
+    'demo_seed' => (bool) env('DEMO_SEED', false),
+
+    'show_credentials' => (bool) env('DEMO_SHOW_CREDENTIALS', false),
+
 ];
