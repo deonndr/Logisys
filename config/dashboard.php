@@ -49,7 +49,30 @@ return [
                     'active' => 'admin.sales-orders.*',
                 ],
             ],
-            'footer' => [],
+            'footer' => [
+                [
+                    'label' => 'Pesan',
+                    'icon' => 'message-square',
+                    'badge' => 2,
+                ],
+                [
+                    'label' => 'Notifikasi',
+                    'icon' => 'bell',
+                    'badge' => 2,
+                ],
+                [
+                    'label' => 'Settings',
+                    'icon' => 'settings',
+                    'route' => 'profile.edit',
+                    'active' => 'profile.*',
+                ],
+                [
+                    'label' => 'Keluar',
+                    'icon' => 'arrow-right-circle',
+                    'route' => 'logout',
+                    'method' => 'post',
+                ],
+            ],
         ],
         'Staff Inbound' => [
             'items' => [
